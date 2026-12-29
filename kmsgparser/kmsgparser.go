@@ -69,6 +69,7 @@ func NewParser(opts ...Option) (Parser, error) {
 
 	bootTime, err := getBootTime()
 	if err != nil {
+		f.Close()
 		return nil, err
 	}
 	p := &parser{
